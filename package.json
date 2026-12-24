@@ -1,0 +1,12 @@
+{
+  "name": "student-course-portal",
+  "version": "1.0.0",
+  "description": "Student & Course Portal API using Express Router",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
