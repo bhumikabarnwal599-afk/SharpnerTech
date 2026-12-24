@@ -1,0 +1,13 @@
+const express = require('express');
+const path = require('path');
+const app = express();
+
+// GET /api/products serves the HTML file from the VIEW folder
+app.get('/api/products', (req, res) => {
+  res.sendFile(path.join(__dirname, 'VIEW', 'products.html'));
+});
+
+const PORT = 4000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
