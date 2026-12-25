@@ -1,16 +1,15 @@
 const express = require("express");
 const { pool, initDatabase } = require("./config/db");
-const userRoutes = require("./routes/userRoutes");
+const studentRoutes = require("./routes/studentRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use("/users", userRoutes);
+app.use("/students", studentRoutes);
 
 app.use((req, res) => res.status(404).json({ error: "Route not found" }));
 
-// Express 5 sends errors from async handlers here
 app.use((err, req, res, next) => {
   if (err.code === "ER_DUP_ENTRY") {
     return res.status(409).json({ error: "Email already exists" });

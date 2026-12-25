@@ -1,5 +1,5 @@
-// Run while the server is running: npm run demo
-const BASE = `http://localhost:${process.env.PORT || 3000}/users`;
+// Performs the required operations. Run once, while the server is running.
+const BASE = `http://localhost:${process.env.PORT || 3000}/students`;
 
 async function send(method, url, body) {
   const res = await fetch(url, {
@@ -9,15 +9,16 @@ async function send(method, url, body) {
   });
   const data = await res.json();
   console.log(method, url, res.status, data);
-  if (!res.ok && res.status !== 404) throw new Error(data.error);
+  if (!res.ok) throw new Error(data.error);
   return data;
 }
 
 async function run() {
-  const { id } = await send("POST", BASE, { name: "Virat Kohli", email: "virat.kohli@example.com" });
-  await send("PUT", `${BASE}/${id}`, { name: "King Kohli", email: "king.kohli@example.com" });
-  await send("DELETE", `${BASE}/${id}`);
-  await send("DELETE", `${BASE}/${id}`); // expected 404: user no longer exists
+  const dhoni = await send("POST", BASE, { name: "MS Dhoni", email: "dhoni@example.com", age: 42 });
+  const virat = await send("POST", BASE, { name: "Virat Kohli", email: "virat.kohli@example.com", age: 35 });
+  await send("PUT", `${BASE}/${dhoni.id}`, { name: "Captain Cool", email: "captaincool@example.com" });
+  await send("DELETE", `${BASE}/${virat.id}`);
+  await send("GET", BASE); // verify the deletion
 }
 
 run().catch((err) => console.error("Demo failed:", err.message));
