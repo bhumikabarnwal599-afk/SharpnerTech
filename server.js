@@ -1,17 +1,30 @@
+require('dotenv').config();
+
 const express = require('express');
+const db = require('./db');
+
 const app = express();
-
-const userRoutes = require('./routes/userRoutes');
-const productRoutes = require('./routes/productRoutes');
-const cartRoutes = require('./routes/cartRoutes');
-
 app.use(express.json());
 
-app.use('/users', userRoutes);
-app.use('/products', productRoutes);
-app.use('/cart', cartRoutes);
+app.get('/', (req, res) => {
+  res.send('Express app is running!');
+});
 
-const PORT = 4000;
+app.get('/db-test', (req, res) => {
+  db.query('SELECT 1 AS result', (error, results) => {
+    if (error) {
+      console.error('Database query failed:', error);
+      return res.status(500).json({ message: 'Database query failed' });
+    }
+
+    res.json({
+      message: 'MySQL connected successfully!',
+      result: results[0].result
+    });
+  });
+});
+
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

@@ -1,12 +1,15 @@
 {
-  "name": "student-course-portal",
+  "name": "express-mysql-starter",
   "version": "1.0.0",
-  "description": "Student & Course Portal API using Express Router",
-  "main": "index.js",
+  "description": "Starter Express app connected to MySQL",
+  "main": "server.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "dependencies": {
-    "express": "^4.22.3"
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
   }
 }
